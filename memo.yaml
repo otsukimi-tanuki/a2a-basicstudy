@@ -1,0 +1,22 @@
+
+---
+
+# ▶ 起動メモ（超短縮）
+
+```bash
+# 1) 依存入れる
+pip install -r requirements.txt
+
+# 2) 環境変数
+export OPENAI_API_KEY="sk-***"
+export BOX_ACCESS_TOKEN="***"
+export BOX_PARENT_FOLDER_ID="0"
+
+# 3) サーバ起動
+uvicorn summarizer_agent.summarizer:app --port 8001 --reload
+uvicorn translator_agent.translator:app --port 8002 --reload
+uvicorn box_agent.box_uploader:app --port 8003 --reload
+uvicorn orchestrator.orchestrator:app --port 8000 --reload
+
+# 4) GUI
+streamlit run gui/gui.py
